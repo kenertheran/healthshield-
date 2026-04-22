@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Shield — Servicios</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root{--azul:#1f6fa9;--azul2:#4aa3d9;--azulO:#0d2b3e;--bg:#f4f7fb;--white:#fff;--text:#1a2332;--textM:#4a5568;--textC:#718096;--border:#e2e8f0;--shadowH:0 4px 12px rgba(31,111,169,.1),0 16px 40px rgba(13,43,62,.1);--grad:linear-gradient(135deg,#0d2b3e 0%,#1f6fa9 50%,#4aa3d9 100%);--gradL:linear-gradient(135deg,#1f6fa9,#4aa3d9);--r:12px;--rL:16px;--rXL:24px;--t:all .3s cubic-bezier(.4,0,.2,1)}
+        *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
+        body{font-family:'Inter',sans-serif;color:var(--text);background:var(--bg);line-height:1.7;overflow-x:hidden}
+        ::selection{background:var(--azul);color:#fff}
+        .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1)}.reveal.active{opacity:1;transform:translateY(0)}
+        .rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.3s}.rd4{transition-delay:.4s}
+        .navbar-hs{background:rgba(255,255,255,.9);backdrop-filter:blur(20px);border-bottom:1px solid rgba(226,232,240,.6);padding:.6rem 0;transition:var(--t);z-index:1050}.navbar-hs.scrolled{box-shadow:0 1px 20px rgba(13,43,62,.08)}
+        .brand-c{display:flex;align-items:center;gap:10px;text-decoration:none}.brand-c img{height:36px}
+        .bf{width:36px;height:36px;background:var(--gradL);border-radius:9px;display:none;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:800}
+        .bt{font-size:1.1rem;font-weight:700;color:var(--azulO);letter-spacing:-.02em}.bt span{color:var(--azul)}
+        .nl{font-size:.84rem;font-weight:500;color:var(--textM)!important;padding:.5rem .85rem!important;border-radius:8px;transition:var(--t);text-decoration:none}
+        .nl:hover,.nl.active{color:var(--azul)!important;background:rgba(31,111,169,.06)}
+        .btn-login{font-size:.82rem;font-weight:600;padding:.45rem 1.1rem!important;border-radius:8px;border:1.5px solid var(--border)!important;color:var(--textM)!important;background:transparent!important;transition:var(--t);cursor:pointer;font-family:'Inter',sans-serif}
+        .btn-login:hover{border-color:var(--azul)!important;color:var(--azul)!important}
+        .navbar-toggler{border:1px solid var(--border);padding:.35rem .55rem;border-radius:8px}
+        .pg-hero{background:var(--grad);padding:120px 0 60px;position:relative;overflow:hidden}
+        .pg-hero::before{content:'';position:absolute;top:-50%;right:-20%;width:800px;height:800px;background:radial-gradient(circle,rgba(74,163,217,.2),transparent 70%);border-radius:50%}
+        .pg-hero .hg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+        .pg-hero .container{position:relative;z-index:2}
+        .pg-hero h1{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:800;color:#fff;letter-spacing:-.03em;line-height:1.1;margin-bottom:.8rem}
+        .pg-hero p{font-size:1.05rem;color:rgba(255,255,255,.7);max-width:550px}
+        .sp{padding:100px 0}.bg-w{background:#fff}.bg-l{background:var(--bg)}
+        .sl{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--azul);margin-bottom:.8rem}
+        .st{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;color:var(--azulO);letter-spacing:-.03em;line-height:1.15;margin-bottom:1rem}
+        .sd{font-size:1.05rem;color:var(--textM);max-width:560px;line-height:1.7}.sd.ctr{margin-left:auto;margin-right:auto}
+
+        /* === SERVICE CARD LOGOS === */
+        .svc-card{background:#fff;border:1px solid var(--border);border-radius:var(--rXL);overflow:hidden;transition:var(--t);height:100%}
+        .svc-card:hover{border-color:rgba(31,111,169,.2);box-shadow:var(--shadowH);transform:translateY(-6px)}
+        .svc-card-top{padding:2.5rem 2rem 1.5rem}
+        .svc-logo{height:72px;border-radius:18px;display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;transition:var(--t);position:relative;overflow:hidden}
+        .svc-card:hover .svc-logo{transform:scale(1.04)}
+        .svc-logo::after{content:'';position:absolute;inset:0;opacity:0;transition:opacity .3s ease}
+        .svc-card:hover .svc-logo::after{opacity:1}
+
+        /* EPP Logo */
+        .svc-logo.epp{background:linear-gradient(135deg,rgba(245,158,11,.12) 0%,rgba(234,88,12,.06) 100%)}
+        .svc-logo.epp::after{background:linear-gradient(135deg,rgba(245,158,11,.08),rgba(234,88,12,.04))}
+        .svc-logo.epp .logo-icon{font-size:28px;color:#f59e0b;z-index:1;position:relative}
+        .svc-logo.epp .logo-badge{position:absolute;bottom:-2px;right:-2px;width:28px;height:28px;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#f59e0b;box-shadow:0 2px 6px rgba(0,0,0,.1);z-index:2;letter-spacing:-.02em}
+        .svc-logo.epp .logo-shield{position:absolute;top:-4px;left:-4px;width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#f59e0b,#f97316);display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;z-index:2;box-shadow:0 1px 4px rgba(245,158,11,.3)}
+
+        /* Capacitaciones Logo */
+        .svc-logo.cap{background:linear-gradient(135deg,rgba(16,185,129,.12) 0%,rgba(5,150,105,.06) 100%)}
+        .svc-logo.cap::after{background:linear-gradient(135deg,rgba(16,185,129,.08),rgba(5,150,105,.04))}
+        .svc-logo.cap .logo-icon{font-size:28px;color:#10b981;z-index:1;position:relative}
+        .svc-logo.cap .logo-badge{position:absolute;bottom:-2px;right:-2px;width:28px;height:28px;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#10b981;box-shadow:0 2px 6px rgba(0,0,0,.1);z-index:2;letter-spacing:-.02em}
+        .svc-logo.cap .logo-shield{position:absolute;top:-4px;left:-4px;width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#10b981,#059669);display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;z-index:2;box-shadow:0 1px 4px rgba(16,185,129,.3)}
+
+        /* SG-SST Logo */
+        .svc-logo.sgsst{background:linear-gradient(135deg,rgba(99,102,241,.12) 0%,rgba(79,70,229,.06) 100%)}
+        .svc-logo.sgsst::after{background:linear-gradient(135deg,rgba(99,102,241,.08),rgba(79,70,229,.04))}
+        .svc-logo.sgsst .logo-icon{font-size:28px;color:#6366f1;z-index:1;position:relative}
+        .svc-logo.sgsst .logo-badge{position:absolute;bottom:-2px;right:-2px;width:28px;height:28px;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#6366f1;box-shadow:0 2px 6px rgba(0,0,0,.1);z-index:2;letter-spacing:-.02em}
+        .svc-logo.sgsst .logo-shield{position:absolute;top:-4px;left:-4px;width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#6366f1,#4f46e5);display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;z-index:2;box-shadow:0 1px 4px rgba(99,102,241,.3)}
+
+        /* Secondary service logos */
+        .svc-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:1.3rem;transition:var(--t)}
+        .svc-icon.asesoria{background:linear-gradient(135deg,rgba(236,72,153,.1),rgba(236,72,153,.05));color:#ec4899}
+        .svc-icon.evaluacion{background:linear-gradient(135deg,rgba(31,111,169,.1),rgba(74,163,217,.05));color:var(--azul)}
+        .svc-icon.ambiental{background:linear-gradient(135deg,rgba(5,150,105,.1),rgba(52,211,153,.05));color:#059669}
+        .svc-icon.senalizacion{background:linear-gradient(135deg,rgba(245,158,11,.1),rgba(245,158,11,.05));color:#f59e0b}
+        .svc-card:hover .svc-icon{transform:scale(1.05)}
+
+        .svc-card h3{font-size:1.3rem;font-weight:800;color:var(--text);margin-bottom:.6rem;letter-spacing:-.02em}
+        .svc-card>p{font-size:.92rem;color:var(--textC);line-height:1.65;margin:0}
+        .svc-features{list-style:none;padding:0;margin:1.5rem 0 0}.svc-features li{display:flex;align-items:flex-start;gap:10px;padding:.5rem 0;font-size:.9rem;color:var(--textM);border-top:1px solid var(--border)}
+        .svc-features li i{color:#059669;font-size:.85rem;margin-top:4px;flex-shrink:0}
+        .svc-card-bottom{background:var(--bg);padding:1.2rem 2rem;display:flex;align-items:center;justify-content:space-between}
+        .svc-card-bottom span{font-size:.85rem;color:var(--textC)}
+        .svc-link{font-size:.85rem;font-weight:700;color:var(--azul);text-decoration:none;display:flex;align-items:center;gap:4px;transition:var(--t)}
+        .svc-link:hover{gap:8px;color:var(--azul2)}
+        .process-step{display:flex;gap:1.5rem;align-items:flex-start;padding:2rem;background:#fff;border:1px solid var(--border);border-radius:var(--rL);transition:var(--t)}
+        .process-step:hover{border-color:rgba(31,111,169,.2);box-shadow:var(--shadowH);transform:translateX(6px)}
+        .process-num{flex-shrink:0;width:48px;height:48px;background:var(--gradL);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:800;color:#fff}
+        .process-step h4{font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:.3rem}
+        .process-step p{font-size:.88rem;color:var(--textC);margin:0}
+        .cta-s{background:var(--azulO);padding:80px 0;position:relative;overflow:hidden}
+        .cta-s::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:50px 50px;pointer-events:none}
+        .btn-hp{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--azulO);font-size:.95rem;font-weight:700;padding:.85rem 2rem;border-radius:10px;border:none;text-decoration:none;box-shadow:0 4px 20px rgba(0,0,0,.15);transition:var(--t);font-family:'Inter',sans-serif;cursor:pointer}
+        .btn-hp:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,.2);color:var(--azulO)}
+        .btn-hs{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:.95rem;font-weight:600;padding:.85rem 2rem;border-radius:10px;text-decoration:none;transition:var(--t)}
+        .btn-hs:hover{background:rgba(255,255,255,.15);color:#fff;transform:translateY(-2px)}
+        .footer-hs{background:var(--azulO);padding:3rem 0 2rem;color:rgba(255,255,255,.6)}
+        .fb{display:flex;align-items:center;gap:10px;margin-bottom:.8rem}.fb .bf{width:34px;height:34px;border-radius:8px;font-size:15px}.fb span{font-size:1.05rem;font-weight:700;color:#fff}
+        .ftg{font-size:.88rem;color:rgba(255,255,255,.4);font-style:italic}
+        .fbt{border-top:1px solid rgba(255,255,255,.08);margin-top:2rem;padding-top:1.5rem}
+        .fbt p{font-size:.8rem;color:rgba(255,255,255,.35);margin:0}
+        .fl{display:flex;gap:1.5rem;justify-content:flex-end;flex-wrap:wrap}.fl a{font-size:.8rem;color:rgba(255,255,255,.4);text-decoration:none;transition:var(--t)}.fl a:hover{color:var(--azul2)}
+        .btt{position:fixed;bottom:30px;left:30px;width:44px;height:44px;background:var(--gradL);color:#fff;border:none;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(31,111,169,.3);opacity:0;visibility:hidden;transform:translateY(10px);transition:var(--t);z-index:999}
+        .btt.show{opacity:1;visibility:visible;transform:translateY(0)}.btt:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(31,111,169,.4)}
+        @media(max-width:767px){.sp{padding:70px 0}.fl{justify-content:flex-start;margin-top:1rem}}
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-hs sticky-top" id="mainNav">
+        <div class="container">
+            <a href="inicio.html" class="brand-c"><img src="logo.png" alt="HS" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="bf">HS</div><span class="bt">Health <span>Shield</span></span></a>
+            <div class="d-flex align-items-center gap-2 d-lg-none order-lg-last"><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navM"><i class="bi bi-list" style="font-size:1.2rem;color:var(--text)"></i></button></div>
+            <div class="collapse navbar-collapse justify-content-end" id="navM">
+                <ul class="navbar-nav align-items-lg-center gap-1">
+                    <li class="nav-item"><a class="nav-link nl" href="inicio.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link nl active" href="servicios.html">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link nl" href="plataforma.html">Plataforma</a></li>
+                    <li class="nav-item"><a class="nav-link nl" href="clientes.html">Clientes</a></li>
+                    <li class="nav-item"><a class="nav-link nl" href="nosotros.html">Nosotros</a></li>
+                    <li class="nav-item"><a class="nav-link nl" href="contacto.html">Contacto</a></li>
+                    <li class="nav-item ms-lg-1"><a class="nav-link btn-login" href="login.html">Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="pg-hero">
+        <div class="hg"></div>
+        <div class="container">
+            <div class="sl" style="color:var(--azul2)"><i class="bi bi-grid-3x3-gap"></i>Nuestros Servicios</div>
+            <h1>Soluciones completas<br>en Seguridad y Salud</h1>
+            <p>Desde EPP hasta gestión integral del SG-SST. Todo lo que tu empresa necesita para estar protegida y en cumplimiento.</p>
+        </div>
+    </section>
+
+    <!-- SERVICIOS PRINCIPALES -->
+    <section class="sp bg-w">
+        <div class="container">
+            <div class="text-center mb-5">
+                <div class="sl reveal"><i class="bi bi-star"></i>Servicios Principales</div>
+                <h2 class="st reveal rd1">Tres pilares para tu seguridad</h2>
+                <p class="sd ctr reveal rd2">Cada servicio está diseñado para cubrir una necesidad específica de tu Sistema de Gestión SST.</p>
+            </div>
+            <div class="row g-4">
+                <!-- PRODUCTOS SST (EPP) -->
+                <div class="col-lg-4 reveal rd1">
+                    <div class="svc-card">
+                        <div class="svc-card-top">
+                            <div class="svc-logo epp">
+                                <i class="bi bi-box-seam-fill logo-icon"></i>
+                                <div class="logo-shield"><i class="bi bi-shield-fill"></i></div>
+                                <div class="logo-badge">EPP</div>
+                            </div>
+                            <h3>Productos SST (EPP)</h3>
+                            <p>Catálogo amplio de Elementos de Protección Personal certificados con gestión de inventario y trazabilidad completa.</p>
+                            <ul class="svc-features">
+                                <li><i class="bi bi-check-circle-fill"></i>Cascos, guantes, gafas, arneses</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Botas de seguridad certificadas</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Protección auditiva y respiratoria</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Entrega con trazabilidad digital</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Productos con certificación RTCA</li>
+                            </ul>
+                        </div>
+                        <div class="svc-card-bottom"><span>Desde $12,000 COP</span><a href="plataforma.html" class="svc-link">Ver catálogo <i class="bi bi-arrow-right"></i></a></div>
+                    </div>
+                </div>
+                <!-- CAPACITACIONES -->
+                <div class="col-lg-4 reveal rd2">
+                    <div class="svc-card">
+                        <div class="svc-card-top">
+                            <div class="svc-logo cap">
+                                <i class="bi bi-mortarboard-fill logo-icon"></i>
+                                <div class="logo-shield"><i class="bi bi-shield-fill"></i></div>
+                                <div class="logo-badge">CAP</div>
+                            </div>
+                            <h3>Capacitaciones</h3>
+                            <p>Formación presencial y virtual con instructores certificados y programas adaptados a cada sector.</p>
+                            <ul class="svc-features">
+                                <li><i class="bi bi-check-circle-fill"></i>Trabajo en alturas (40h)</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Espacios confinados</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Primeros auxilios y RCP</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Ergonomía y manipulación</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Certificados digitales vigentes</li>
+                            </ul>
+                        </div>
+                        <div class="svc-card-bottom"><span>Desde $45,000 COP</span><a href="contacto.html" class="svc-link">Agendar <i class="bi bi-arrow-right"></i></a></div>
+                    </div>
+                </div>
+                <!-- GESTIÓN SG-SST -->
+                <div class="col-lg-4 reveal rd3">
+                    <div class="svc-card">
+                        <div class="svc-card-top">
+                            <div class="svc-logo sgsst">
+                                <i class="bi bi-clipboard2-data-fill logo-icon"></i>
+                                <div class="logo-shield"><i class="bi bi-shield-fill"></i></div>
+                                <div class="logo-badge">SST</div>
+                            </div>
+                            <h3>Gestión SG-SST</h3>
+                            <p>Implementación, seguimiento y auditoría del Sistema de Gestión en Seguridad y Salud en el Trabajo con tecnología digital.</p>
+                            <ul class="svc-features">
+                                <li><i class="bi bi-check-circle-fill"></i>Matriz de peligros y riesgos</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Plan anual de trabajo SST</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Auditorías internas y externas</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Indicadores y dashboards</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Reportes automáticos para MINTRABAJO</li>
+                            </ul>
+                        </div>
+                        <div class="svc-card-bottom"><span>Desde $350,000/mes</span><a href="contacto.html" class="svc-link">Cotizar <i class="bi bi-arrow-right"></i></a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MÁS SERVICIOS -->
+    <section class="sp bg-l">
+        <div class="container">
+            <div class="text-center mb-5">
+                <div class="sl reveal"><i class="bi bi-plus-circle"></i>Más Servicios</div>
+                <h2 class="st reveal rd1">Servicios complementarios</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3 reveal rd1">
+                    <div class="svc-card">
+                        <div class="svc-card-top" style="padding:1.8rem 1.5rem 1rem">
+                            <div class="svc-icon asesoría"><i class="bi bi-chat-square-text"></i></div>
+                            <h3 style="font-size:1.1rem">Asesoría Legal SST</h3>
+                            <p style="font-size:.88rem">Acompañamiento en inspecciones, requerimientos y procesos sancionatorios.</p>
+                        </div>
+                        <div class="svc-card-bottom" style="padding:1rem 1.5rem"><a href="contacto.html" class="svc-link">Consultar <i class="bi bi-arrow-right"></i></a></div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 reveal rd2">
+                    <div class="svc-card">
+                        <div class="svc-card-top" style="padding:1.8rem 1.5rem 1rem">
+                            <div class="svc-icon evaluacion"><i class="bi bi-heart-pulse"></i></div>
+                            <h3 style="font-size:1.1rem">Evaluaciones Médicas</h3>
+                            <p style="font-size:.88rem">Exámenes de ocupacionales, audiometrías, espirometrías y más.</p>
+                        </div>
+                        <div class="svc-card-bottom" style="padding:1rem 1.5rem"><a href="contacto.html" class="svc-link">Consultar <i class="bi bi-arrow-right"></i></a></div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 reveal rd3">
+                    <div class="svc-card">
+                        <div class="svc-card-top" style="padding:1.8rem 1.5rem 1rem">
+                            <div class="svc-icon ambiental"><i class="bi bi-tree"></i></div>
+                            <h3 style="font-size:1.1rem">Gestión Ambiental</h3>
+                            <p style="font-size:.88rem">Manejo de residuos, permisos ambientales y planes de contingencia.</p>
+                        </div>
+                        <div class="svc-card-bottom" style="padding:1rem 1.5rem"><a href="contacto.html" class="svc-link">Consultar <i class="bi bi-arrow-right"></i></a></div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 reveal rd4">
+                    <div class="svc-card">
+                        <div class="svc-card-top" style="padding:1.8rem 1.5rem 1rem">
+                            <div class="svc-icon senalizacion"><i class="bi bi-tools"></i></div>
+                            <h3 style="font-size:1.1rem">Señalización Industrial</h3>
+                            <p style="font-size:.88rem">Diseño e instalación de señalización según norma técnica colombiana.</p>
+                        </div>
+                        <div class="svc-card-bottom" style="padding:1rem 1.5rem"><a href="contacto.html" class="svc-link">Consultar <i class="bi bi-arrow-right"></i></a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESO -->
+    <section class="sp bg-w">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5">
+                    <div class="sl reveal"><i class="bi bi-arrow-repeat"></i>Proceso</div>
+                    <h2 class="st reveal rd1">¿Cómo contratamos<br>nuestros servicios?</h2>
+                    <p class="sd reveal rd2">Un flujo simple y transparente desde tu primera consulta hasta la entrega del servicio.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="d-flex flex-column gap-3">
+                        <div class="process-step reveal rd1"><div class="process-num">1</div><div><h4>Diagnóstico gratuito</h4><p>Evaluamos tu situación actual en SST y identificamos oportunidades de mejora.</p></div></div>
+                        <div class="process-step reveal rd2"><div class="process-num">2</div><div><h4>Propuesta personalizada</h4><p>Diseñamos un plan a la medida de tu empresa, sector y presupuesto.</p></div></div>
+                        <div class="process-step reveal rd3"><div class="process-num">3</div><div><h4>Ejecución del servicio</h4><p>Implementamos con profesionales certificados y tecnología digital.</p></div></div>
+                        <div class="process-step reveal rd4"><div class="process-num">4</div><div><h4>Seguimiento continuo</h4><p>Monitoreo, reportes y ajustes para garantizar el cumplimiento.</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-s">
+        <div class="container text-center" style="position:relative;z-index:2">
+            <h2 class="reveal" style="font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;color:#fff;letter-spacing:-.03em;margin-bottom:1rem">¿Necesitas un servicio específico?</h2>
+            <p class="reveal rd1" style="font-size:1.05rem;color:rgba(255,255,255,.7);max-width:500px;margin:0 auto 2rem">Cuéntanos tu necesidad y te entregamos una propuesta sin compromiso.</p>
+            <div class="reveal rd2 d-flex gap-3 justify-content-center flex-wrap">
+                <a href="contacto.html" class="btn-hp"><i class="bi bi-chat-dots"></i>Solicitar Cotización</a>
+                <a href="login.html" class="btn-hs"><i class="bi bi-person-plus"></i>Crear Cuenta</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-hs">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6"><div class="fb"><img src="logo.png" alt="HS" style="height:30px;filter:brightness(0) invert(1);opacity:.7" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="bf">HS</div><span>Health Shield</span></div><p class="ftg">Protección y Salud</p></div>
+                <div class="col-md-6"><div class="fbt d-flex flex-column-reverse flex-md-row justify-content-between align-items-center"><p>&copy; 2025 Health Shield. Todos los derechos reservados.</p><div class="fl"><a href="inicio.html">Inicio</a><a href="servicios.html">Servicios</a><a href="plataforma.html">Plataforma</a><a href="clientes.html">Clientes</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a><a href="login.html">Login</a></div></div></div>
+            </div>
+        </div>
+    </footer>
+    <button class="btt" id="btt"><i class="bi bi-chevron-up"></i></button>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const nav=document.getElementById('mainNav'),btt=document.getElementById('btt');
+        window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',scrollY>50);btt.classList.toggle('show',scrollY>400)});
+        btt.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+        document.querySelectorAll('#navM .nl').forEach(l=>l.addEventListener('click',()=>{const c=bootstrap.Collapse.getInstance(document.getElementById('navM'));if(c)c.hide()}));
+        const ro=new IntersectionObserver(e=>e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('active')}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+        document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+        document.querySelectorAll('img').forEach(img=>img.addEventListener('error',function(){const f=this.nextElementSibling;if(f&&f.classList.contains('bf'))f.style.display='flex'}));
+    </script>
+</body>
+</html>

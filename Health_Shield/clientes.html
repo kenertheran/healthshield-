@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Shield — Clientes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --azul: #1f6fa9;
+            --azul2: #4aa3d9;
+            --azulO: #0d2b3e;
+            --bg: #f4f7fb;
+            --white: #fff;
+            --text: #1a2332;
+            --textM: #4a5568;
+            --textC: #718096;
+            --border: #e2e8f0;
+            --shadowH: 0 4px 12px rgba(31,111,169,.1), 0 16px 40px rgba(13,43,62,.1);
+            --grad: linear-gradient(135deg, #0d2b3e 0%, #1f6fa9 50%, #4aa3d9 100%);
+            --gradL: linear-gradient(135deg, #1f6fa9, #4aa3d9);
+            --r: 12px;
+            --rL: 16px;
+            --rXL: 24px;
+            --t: all .3s cubic-bezier(.4,0,.2,1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        ::selection { background: var(--azul); color: #fff; }
+
+        /* Reveal */
+        .reveal {
+            opacity: 0; transform: translateY(30px);
+            transition: opacity .7s cubic-bezier(.4,0,.2,1), transform .7s cubic-bezier(.4,0,.2,1);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .rd1 { transition-delay: .1s; }
+        .rd2 { transition-delay: .2s; }
+        .rd3 { transition-delay: .3s; }
+        .rd4 { transition-delay: .4s; }
+
+        /* Navbar */
+        .navbar-hs {
+            background: rgba(255,255,255,.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(226,232,240,.6);
+            padding: .6rem 0;
+            transition: var(--t);
+            z-index: 1050;
+        }
+        .navbar-hs.scrolled { box-shadow: 0 1px 20px rgba(13,43,62,.08); }
+        .brand-c { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .brand-c img { height: 36px; }
+        .bf {
+            width: 36px; height: 36px; background: var(--gradL);
+            border-radius: 9px; display: none; align-items: center;
+            justify-content: center; color: #fff; font-size: 16px; font-weight: 800;
+        }
+        .bt { font-size: 1.1rem; font-weight: 700; color: var(--azulO); letter-spacing: -.02em; }
+        .bt span { color: var(--azul); }
+        .nl {
+            font-size: .84rem; font-weight: 500; color: var(--textM) !important;
+            padding: .5rem .85rem !important; border-radius: 8px;
+            transition: var(--t); text-decoration: none;
+        }
+        .nl:hover, .nl.active { color: var(--azul) !important; background: rgba(31,111,169,.06); }
+        .btn-login {
+            font-size: .82rem; font-weight: 600; padding: .45rem 1.1rem !important;
+            border-radius: 8px; border: 1.5px solid var(--border) !important;
+            color: var(--textM) !important; background: transparent !important;
+            transition: var(--t); cursor: pointer; font-family: 'Inter', sans-serif;
+        }
+        .btn-login:hover { border-color: var(--azul) !important; color: var(--azul) !important; }
+        .navbar-toggler {
+            border: 1px solid var(--border); padding: .35rem .55rem; border-radius: 8px;
+        }
+
+        /* Page Hero */
+        .pg-hero {
+            background: var(--grad); padding: 120px 0 70px;
+            position: relative; overflow: hidden;
+        }
+        .pg-hero::before {
+            content: ''; position: absolute; top: -50%; right: -20%;
+            width: 800px; height: 800px;
+            background: radial-gradient(circle, rgba(74,163,217,.2), transparent 70%);
+            border-radius: 50%; animation: glow 8s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            0% { transform: translate(0,0) scale(1); }
+            100% { transform: translate(30px,-20px) scale(1.1); }
+        }
+        .pg-hero .hg {
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+            background-size: 60px 60px; pointer-events: none;
+        }
+        .pg-hero .container { position: relative; z-index: 2; }
+        .pg-hero h1 {
+            font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 800;
+            color: #fff; letter-spacing: -.03em; line-height: 1.1; margin-bottom: .8rem;
+        }
+        .pg-hero h1 .hl {
+            background: linear-gradient(135deg, #93e6ff, #4aa3d9);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .pg-hero p { font-size: 1.05rem; color: rgba(255,255,255,.7); max-width: 550px; }
+
+        /* Sections */
+        .sp { padding: 100px 0; }
+        .bg-w { background: #fff; }
+        .bg-l { background: var(--bg); }
+        .sl {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: .75rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: .1em; color: var(--azul); margin-bottom: .8rem;
+        }
+        .st {
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 800;
+            color: var(--azulO); letter-spacing: -.03em; line-height: 1.15; margin-bottom: 1rem;
+        }
+        .sd { font-size: 1.05rem; color: var(--textM); max-width: 560px; line-height: 1.7; }
+        .sd.ctr { margin-left: auto; margin-right: auto; }
+
+        /* Stats Ribbon */
+        .stats-ribbon {
+            background: #fff; margin-top: -40px; position: relative; z-index: 10;
+            border-radius: var(--rXL); box-shadow: 0 8px 40px rgba(13,43,62,.1);
+            padding: 2.5rem 0; border: 1px solid var(--border);
+        }
+        .stat-item { text-align: center; padding: .5rem; }
+        .stat-num {
+            font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 900;
+            color: var(--azul); letter-spacing: -.03em; line-height: 1;
+        }
+        .stat-num .plus { color: var(--azul2); font-weight: 700; }
+        .stat-label { font-size: .85rem; color: var(--textC); margin-top: .4rem; font-weight: 500; }
+        .stat-divider { width: 1px; background: var(--border); align-self: stretch; margin: 0; }
+
+        /* Sector Cards */
+        .sector-card {
+            background: #fff; border: 1px solid var(--border);
+            border-radius: var(--rXL); overflow: hidden;
+            transition: var(--t); height: 100%;
+        }
+        .sector-card:hover {
+            border-color: rgba(31,111,169,.15);
+            box-shadow: var(--shadowH); transform: translateY(-6px);
+        }
+        .sector-card-top {
+            padding: 2.5rem 2rem 1.5rem; position: relative;
+        }
+        .sector-icon {
+            width: 64px; height: 64px; border-radius: 18px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 28px; margin-bottom: 1.5rem; transition: var(--t);
+        }
+        .sector-card:hover .sector-icon { transform: scale(1.08) rotate(-3deg); }
+        .sector-icon.const { background: linear-gradient(135deg, rgba(245,158,11,.12), rgba(245,158,11,.04)); color: #f59e0b; }
+        .sector-icon.tour { background: linear-gradient(135deg, rgba(16,185,129,.12), rgba(16,185,129,.04)); color: #10b981; }
+        .sector-icon.ind { background: linear-gradient(135deg, rgba(99,102,241,.12), rgba(99,102,241,.04)); color: #6366f1; }
+        .sector-icon.log { background: linear-gradient(135deg, rgba(236,72,153,.12), rgba(236,72,153,.04)); color: #ec4899; }
+        .sector-card h3 {
+            font-size: 1.3rem; font-weight: 800; color: var(--text);
+            margin-bottom: .5rem; letter-spacing: -.02em;
+        }
+        .sector-card > .sector-card-top > p {
+            font-size: .92rem; color: var(--textC); line-height: 1.65; margin: 0;
+        }
+        .sector-stats {
+            display: flex; gap: 1.5rem; margin-top: 1.2rem;
+            padding-top: 1.2rem; border-top: 1px solid var(--border);
+        }
+        .sector-stat h5 { font-size: 1.2rem; font-weight: 800; color: var(--azul); margin: 0; }
+        .sector-stat p { font-size: .72rem; color: var(--textC); margin: 0; text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+        .sector-list {
+            list-style: none; padding: 0; margin: 0;
+        }
+        .sector-list li {
+            display: flex; align-items: flex-start; gap: 10px;
+            padding: .7rem 2rem; font-size: .88rem; color: var(--textM);
+            border-top: 1px solid var(--border); transition: var(--t);
+        }
+        .sector-list li:hover { background: var(--bg); }
+        .sector-list li i { color: #059669; font-size: .85rem; margin-top: 3px; flex-shrink: 0; }
+        .sector-card-bottom {
+            background: var(--bg); padding: 1rem 2rem;
+            display: flex; align-items: center; justify-content: space-between;
+            border-top: 1px solid var(--border);
+        }
+        .sector-card-bottom span { font-size: .85rem; color: var(--textC); }
+        .sector-link {
+            font-size: .85rem; font-weight: 700; color: var(--azul);
+            text-decoration: none; display: flex; align-items: center; gap: 4px; transition: var(--t);
+        }
+        .sector-link:hover { gap: 8px; color: var(--azul2); }
+
+        /* Product Grid */
+        .pg-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1rem;
+        }
+        .prod-card {
+            background: #fff; border: 1px solid var(--border);
+            border-radius: var(--rL); overflow: hidden; transition: var(--t);
+        }
+        .prod-card:hover {
+            border-color: rgba(31,111,169,.2);
+            box-shadow: var(--shadowH); transform: translateY(-4px);
+        }
+        .prod-img { position: relative; height: 160px; overflow: hidden; background: var(--bg); }
+        .prod-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.4,0,.2,1); }
+        .prod-card:hover .prod-img img { transform: scale(1.06); }
+        .prod-badge {
+            position: absolute; top: 8px; left: 8px; font-size: .62rem;
+            font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+            padding: .2rem .5rem; border-radius: 5px; color: #fff;
+        }
+        .prod-badge.const { background: #f59e0b; }
+        .prod-badge.tour { background: #10b981; }
+        .prod-badge.ind { background: #6366f1; }
+        .prod-badge.log { background: #ec4899; }
+        .prod-body { padding: 1rem; }
+        .prod-name {
+            font-size: .85rem; font-weight: 700; color: var(--text);
+            margin-bottom: .5rem; line-height: 1.4;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        }
+        .prod-foot { display: flex; align-items: center; justify-content: space-between; }
+        .prod-price { font-size: 1rem; font-weight: 800; color: var(--text); }
+        .prod-price small { font-size: .68rem; font-weight: 500; color: var(--textC); }
+        .btn-add {
+            width: 34px; height: 34px; border-radius: 8px;
+            background: var(--gradL); color: #fff; border: none;
+            cursor: pointer; font-size: 14px;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 2px 8px rgba(31,111,169,.3); transition: var(--t);
+        }
+        .btn-add:hover { transform: scale(1.08); }
+        .btn-add:active { transform: scale(.95); }
+        .btn-add.ok { background: #059669; }
+
+        /* Testimonials */
+        .test-card {
+            background: #fff; border: 1px solid var(--border);
+            border-radius: var(--rXL); padding: 2rem; transition: var(--t); height: 100%;
+        }
+        .test-card:hover { border-color: rgba(31,111,169,.15); box-shadow: var(--shadowH); }
+        .test-stars { color: #fbbf24; font-size: .85rem; margin-bottom: 1rem; }
+        .test-text { font-size: .95rem; color: var(--textM); line-height: 1.75; margin-bottom: 1.5rem; font-style: italic; }
+        .test-author { display: flex; align-items: center; gap: 12px; }
+        .test-avatar {
+            width: 48px; height: 48px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-weight: 700; font-size: .95rem; flex-shrink: 0;
+        }
+        .test-name { font-size: .9rem; font-weight: 700; color: var(--text); }
+        .test-role { font-size: .78rem; color: var(--textC); }
+
+        /* Case Studies */
+        .case-card {
+            background: #fff; border: 1px solid var(--border);
+            border-radius: var(--rXL); overflow: hidden; transition: var(--t);
+        }
+        .case-card:hover { border-color: rgba(31,111,169,.15); box-shadow: var(--shadowH); transform: translateY(-4px); }
+        .case-img { height: 200px; overflow: hidden; }
+        .case-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.4,0,.2,1); }
+        .case-card:hover .case-img img { transform: scale(1.05); }
+        .case-body { padding: 2rem; }
+        .case-tag {
+            display: inline-flex; align-items: center; gap: 5px;
+            font-size: .7rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: .06em; padding: .3rem .7rem; border-radius: 6px; margin-bottom: 1rem;
+        }
+        .case-tag.const { background: rgba(245,158,11,.1); color: #f59e0b; }
+        .case-tag.tour { background: rgba(16,185,129,.1); color: #10b981; }
+        .case-tag.ind { background: rgba(99,102,241,.1); color: #6366f1; }
+        .case-tag.log { background: rgba(236,72,153,.1); color: #ec4899; }
+        .case-card h3 { font-size: 1.15rem; font-weight: 800; color: var(--text); margin-bottom: .6rem; letter-spacing: -.02em; }
+        .case-card > .case-body > p { font-size: .9rem; color: var(--textC); line-height: 1.65; margin-bottom: 1.2rem; }
+        .case-metrics { display: flex; gap: 1.5rem; padding-top: 1.2rem; border-top: 1px solid var(--border); }
+        .case-metric h5 { font-size: 1.3rem; font-weight: 800; color: var(--azul); margin: 0; }
+        .case-metric p { font-size: .72rem; color: var(--textC); margin: 0; text-transform: uppercase; letter-spacing: .04em; font-weight: 600; }
+
+        /* Trust Logos */
+        .trust-strip { background: #fff; padding: 3rem 0; border-bottom: 1px solid var(--border); }
+        .trust-label { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--textC); text-align: center; margin-bottom: 1.5rem; }
+        .trust-logos {
+            display: flex; align-items: center; justify-content: center;
+            gap: 3rem; flex-wrap: wrap; opacity: .4;
+        }
+        .trust-logo {
+            font-size: 1.1rem; font-weight: 800; color: var(--azulO);
+            letter-spacing: -.02em; display: flex; align-items: center; gap: 8px;
+        }
+        .trust-logo i { font-size: 1.4rem; }
+
+        /* CTA */
+        .cta-s {
+            background: var(--azulO); padding: 80px 0;
+            position: relative; overflow: hidden;
+        }
+        .cta-s::before {
+            content: ''; position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+            background-size: 50px 50px; pointer-events: none;
+        }
+        .btn-hp {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: #fff; color: var(--azulO); font-size: .95rem; font-weight: 700;
+            padding: .85rem 2rem; border-radius: 10px; border: none;
+            text-decoration: none; box-shadow: 0 4px 20px rgba(0,0,0,.15);
+            transition: var(--t); font-family: 'Inter', sans-serif; cursor: pointer;
+        }
+        .btn-hp:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,.2); color: var(--azulO); }
+        .btn-hs {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2);
+            color: #fff; font-size: .95rem; font-weight: 600;
+            padding: .85rem 2rem; border-radius: 10px; text-decoration: none; transition: var(--t);
+        }
+        .btn-hs:hover { background: rgba(255,255,255,.15); color: #fff; transform: translateY(-2px); }
+
+        /* Footer */
+        .footer-hs { background: var(--azulO); padding: 3rem 0 2rem; color: rgba(255,255,255,.6); }
+        .fb { display: flex; align-items: center; gap: 10px; margin-bottom: .8rem; }
+        .fb .bf { width: 34px; height: 34px; border-radius: 8px; font-size: 15px; }
+        .fb span { font-size: 1.05rem; font-weight: 700; color: #fff; }
+        .ftg { font-size: .88rem; color: rgba(255,255,255,.4); font-style: italic; }
+        .fbt { border-top: 1px solid rgba(255,255,255,.08); margin-top: 2rem; padding-top: 1.5rem; }
+        .fbt p { font-size: .8rem; color: rgba(255,255,255,.35); margin: 0; }
+        .fl { display: flex; gap: 1.5rem; justify-content: flex-end; flex-wrap: wrap; }
+        .fl a { font-size: .8rem; color: rgba(255,255,255,.4); text-decoration: none; transition: var(--t); }
+        .fl a:hover { color: var(--azul2); }
+        .btt {
+            position: fixed; bottom: 30px; left: 30px; width: 44px; height: 44px;
+            background: var(--gradL); color: #fff; border: none; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center; font-size: 18px;
+            cursor: pointer; box-shadow: 0 2px 8px rgba(31,111,169,.3);
+            opacity: 0; visibility: hidden; transform: translateY(10px); transition: var(--t); z-index: 999;
+        }
+        .btt.show { opacity: 1; visibility: visible; transform: translateY(0); }
+        .btt:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(31,111,169,.4); }
+
+        /* Toast */
+        .toast-n {
+            position: fixed; bottom: 30px; right: 30px; background: #fff;
+            border-radius: var(--r); padding: .9rem 1.3rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,.12); display: flex;
+            align-items: center; gap: 10px; transform: translateY(120%); opacity: 0;
+            transition: all .4s cubic-bezier(.4,0,.2,1); z-index: 9999;
+            border-left: 4px solid #059669; max-width: 340px;
+        }
+        .toast-n.show { transform: translateY(0); opacity: 1; }
+        .toast-n .ti {
+            width: 32px; height: 32px; background: rgba(5,150,105,.1);
+            border-radius: 8px; display: flex; align-items: center;
+            justify-content: center; color: #059669; font-size: 16px; flex-shrink: 0;
+        }
+        .toast-n strong { display: block; font-size: .82rem; color: var(--text); }
+        .toast-n span { font-size: .72rem; color: var(--textC); }
+
+        @media (max-width: 991px) {
+            .stat-divider { display: none; }
+            .sector-stats { flex-direction: column; gap: .8rem; }
+        }
+        @media (max-width: 767px) {
+            .sp { padding: 70px 0; }
+            .pg-grid { grid-template-columns: repeat(2, 1fr); gap: .7rem; }
+            .prod-img { height: 130px; }
+            .prod-body { padding: .8rem; }
+            .prod-name { font-size: .78rem; }
+            .prod-price { font-size: .9rem; }
+            .btn-add { width: 30px; height: 30px; font-size: 12px; }
+            .stats-ribbon { margin-top: -25px; padding: 1.5rem 0; }
+            .fl { justify-content: flex-start; margin-top: 1rem; }
+            .trust-logos { gap: 1.5rem; }
+            .toast-n { left: 15px; right: 15px; bottom: 15px; }
+            .case-metrics { flex-direction: column; gap: .8rem; }
+        }
+        @media (max-width: 400px) {
+            .pg-grid { grid-template-columns: 1fr; }
+            .prod-img { height: 180px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-hs sticky-top" id="mainNav">
+        <div class="container">
+            <a href="inicio.html" class="brand-c">
+                <img src="logo.png" alt="HS" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                <div class="bf">HS</div>
+                <span class="bt">Health <span>Shield</span></span>
+            </a>
+            <div class="d-flex align-items-center gap-2 d-lg-none order-lg-last">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navM">
+                    <i class="bi bi-list" style="font-size:1.2rem;color:var(--text)"></i>
+                </button>
+            </div>
+            <div class="collapse navbar-collapse justify-content-end" id="navM">
+                <ul class="navbar-nav align-items-lg-center gap-1">
+                    <li class="nav-item"><a class="nav-link nl" href="inicio.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link nl" href="servicios.html">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link nl" href="plataforma.html">Plataforma</a></li>
+                    <li class="nav-item"><a class="nav-link nl active" href="clientes.html">Clientes</a></li>
+                    <li class="nav-item"><a class="nav-link nl" href="nosotros.html">Nosotros</a></li>
+                    <li class="nav-item"><a class="nav-link nl" href="contacto.html">Contacto</a></li>
+                    <li class="nav-item ms-lg-1"><a class="nav-link btn-login" href="login.html">Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="pg-hero">
+        <div class="hg"></div>
+        <div class="container">
+            <div class="sl" style="color:var(--azul2)"><i class="bi bi-people"></i>Nuestros Clientes</div>
+            <h1>Empresas que confían en<br><span class="hl">Health Shield</span></h1>
+            <p>Construimos relaciones a largo plazo con empresas de los sectores más exigentes de Cartagena y la región Caribe.</p>
+        </div>
+    </section>
+
+    <!-- STATS RIBBON -->
+    <section class="stats-ribbon">
+        <div class="container">
+            <div class="row align-items-center justify-content-center">
+                <div class="col-6 col-md-auto">
+                    <div class="stat-item reveal">
+                        <div class="stat-num" data-target="52">0<span class="plus">+</span></div>
+                        <div class="stat-label">Empresas activas</div>
+                    </div>
+                </div>
+                <div class="d-none d-md-block"><div class="stat-divider"></div></div>
+                <div class="col-6 col-md-auto">
+                    <div class="stat-item reveal rd1">
+                        <div class="stat-num" data-target="4">0</div>
+                        <div class="stat-label">Sectores atendidos</div>
+                    </div>
+                </div>
+                <div class="d-none d-md-block"><div class="stat-divider"></div></div>
+                <div class="col-6 col-md-auto">
+                    <div class="stat-item reveal rd2">
+                        <div class="stat-num" data-target="2500">0<span class="plus">+</span></div>
+                        <div class="stat-label">Trabajadores protegidos</div>
+                    </div>
+                </div>
+                <div class="d-none d-md-block"><div class="stat-divider"></div></div>
+                <div class="col-6 col-md-auto">
+                    <div class="stat-item reveal rd3">
+                        <div class="stat-num" data-target="98">0<span class="plus">%</span></div>
+                        <div class="stat-label">Tasa de satisfacción</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST STRIP -->
+    <section class="trust-strip" style="margin-top: -20px;">
+        <div class="container">
+            <div class="trust-label reveal">Empresas que nos respaldan</div>
+            <div class="trust-logos reveal rd1">
+                <div class="trust-logo"><i class="bi bi-building"></i>Construcaribe</div>
+                <div class="trust-logo"><i class="bi bi-airplane"></i>TurismoCTG</div>
+                <div class="trust-logo"><i class="bi bi-gear"></i>Indumag</div>
+                <div class="trust-logo"><i class="bi bi-truck"></i>LogiCaribe</div>
+                <div class="trust-logo"><i class="bi bi-building-gear"></i>ObraPlus</div>
+                <div class="trust-logo"><i class="bi bi-gear-wide-connected"></i>Metalcóndor</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTORES -->
+    <section class="sp bg-l" id="sectores">
+        <div class="container">
+            <div class="text-center mb-5">
+                <div class="sl reveal"><i class="bi bi-diagram-3"></i>Sectores</div>
+                <h2 class="st reveal rd1">Soluciones por industria</h2>
+                <p class="sd ctr reveal rd2">Cada sector tiene riesgos únicos. Nosotros los conocemos y diseñamos soluciones a la medida.</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- CONSTRUCCIÓN -->
+                <div class="col-lg-6 reveal rd1">
+                    <div class="sector-card">
+                        <div class="sector-card-top">
+                            <div class="sector-icon const"><i class="bi bi-building-gear"></i></div>
+                            <h3>Construcción</h3>
+                            <p>Riesgos de altura, excavaciones, maquinaria pesada y obra gris. Protegemos a tu equipo con EPP certificado y gestión de alturas.</p>
+                            <div class="sector-stats">
+                                <div class="sector-stat"><h5>18</h5><p>Empresas</p></div>
+                                <div class="sector-stat"><h5>850</h5><p>Trabajadores</p></div>
+                                <div class="sector-stat"><h5>120+</h5><p>Productos asignados</p></div>
+                            </div>
+                        </div>
+                        <ul class="sector-list">
+                            <li><i class="bi bi-check-circle-fill"></i>Arnés, línea de vida y anclajes para alturas</li>
+                            <li><i class="bi bi-check-circle-fill"></i>Cascos clase E con barbuquejo</li>
+                            <li><i class="bi bi-check-circle-fill"></i>Botas con puntera y plantilla de acero</li>
+                            <li><i class="bi bi-check-circle-fill"></i>Capacitación en trabajo en alturas 40h</li>
+                        </ul>
+                        <div class="sector-card-bottom">
+                            <span>Riesgos: alturas, caídas, eléctrico</span>
+                            <a href="plataforma.html" class="sector-link">Ver productos <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TURISMO -->
+                <div class="col-lg-6 reveal rd2">
+                    <div class="sector-card">
+                        <div class="sector-card-top">
+                            <div class="sector-icon tour"><i class="bi bi-airplane"></i></div>
+                            <h3>Turismo</h3>
+                            <p>Bioseguridad, protección solar, actividades acuáticas y primeros auxilios para hotelería, transporte y guías turísticos.</p>
+                            <div class="sector-stats">
+                                <div class="sector-stat"><h5>15</h5><p>Empresas</p></div>
+                                <div class="sector-stat"><h5>620</h5><p>Trabajadores</p></div>
+                                <div class="sector-stat"><h5>80+</h5><p>Productos asignados</p></div>
+                            </div>
+                        </div>
+                        <ul class="sector-list">
+                            <li><i class="bi bi-check-circle-fill"></i>Chalecos salvavidas tipo vest y cojín</li>
+                            <li><i class="bi bi-check-circle-fill"></i>Kits de bioseguridad y primeros auxilios</li>
+                            <li><i class="bi bi-check-circle-fill"></i>Protector solar industrial SPF50+</li>
+                            <li><i class="bi bi-check-circle-fill"></i>Capacitación en atención de emergencias</li>
+                        </ul>
+                        <div class="sector-card-bottom">
+                            <span>Riesgos: solar, acuático, bioseguridad</span>
+                            <a href="plataforma.html" class="sector-link">Ver productos <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INDUSTRIA -->
+                <div class="col-lg-6 reveal rd3">
+                    <div class="sector-card">
+                        <div class="sector-card-top">
+                            <div class="sector-icon ind"><i class="bi bi-gear-wide-connected"></i></div>
+                            <h3>Industria</h3>
+                            <p>Riesgos mecánicos, químicos, eléctricos y térmicos en plantas de producción, manufactura y procesos industriales.</p>
+                            <div class="sector-stats">
+                                <div class="sector-stat"><h5>12</h5><p>Empresas</p></div>
+                                <div class="sector-stat"><h5>730</h5><p>Trabajadores</p></div>
+                                <div class="sector-stat"><h5>150+</h5><p>Productos asignados</p></div>
+                            </div>
+                        </div>
+                        <ul class="sector-list">
+                            <li><i class="bi bi-check-circle-fill"></i>Guantes anticorte nivel 5 y térmicos</li>
+                            <li><i class="bi bi-check-circle-fill"></i>Mascarillas respiradoras y filtros</li>
+                            <li><i class="bi bi-check-circle-fill"></i>Guardas de soldadura y caretas automáticas</li>
+                            <li><i class="bi bi-check-circle-fill"></i>Evaluaciones médicas ocupacionales</li>
+                        </ul>
+                        <div class="sector-card-bottom">
+                            <span>Riesgos: químico, mecánico, térmico</span>
+                            <a href="plataforma.html" class="sector-link">Ver productos <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LOGÍSTICA -->
+                <div class="col-lg-6 reveal rd4">
+                    <div class="sector-card">
+                        <div class="sector-card-top">
+                            <div class="sector-icon log"><i class="bi bi-truck"></i></div>
+                            <h3>Logística</h3>
+                            <p>Almacenamiento, manipulación manual de cargas, transporte terrestre y operaciones en zonas francas y puertos.</p>
+                            <div class="sector-stats">
+                                <div class="sector-stat"><h5>7</h5><p>Empresas</p></div>
+                                <div class="sector-stat"><h5>300</h5><p>Trabajadores</p></div>
+                                <div class="sector-stat"><h5>60+</h5><p>Productos asignados</p></div>
+                            </div>
+                        </div>
+                        <ul class="sector-list">
+                            <li><i class="bi bi-check-circle-fill"></i>Fajas lumbares y soporte ergonómico</li>
+                            <li><i class="bi bi-check-circle-fill"></i>Botas antideslizantes SR certificados</li>
+                            <li><i class="bi bi-check-circle-fill"></i>Chalecos reflectantes clase 2 y 3</li>
+                            <li><i class="bi bi-check-circle-fill"></i>Capacitación en manipulación de cargas</li>
+                        </ul>
+                        <div class="sector-card-bottom">
+                            <span>Riesgos: lumbar, resbalones, tránsito</span>
+                            <a href="plataforma.html" class="sector-link">Ver productos <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTOS DESTACADOS POR SECTOR -->
+    <section class="sp bg-w" id="productos">
+        <div class="container">
+            <div class="text-center mb-5">
+                <div class="sl reveal"><i class="bi bi-bag-check"></i>Productos por Sector</div>
+                <h2 class="st reveal rd1">Lo que más compran<br>nuestros clientes</h2>
+                <p class="sd ctr reveal rd2">Productos seleccionados según la demanda real de cada sector en Cartagena.</p>
+            </div>
+
+            <!-- Construcción -->
+            <div class="mb-5 reveal">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <span style="width:10px;height:10px;border-radius:3px;background:#f59e0b"></span>
+                    <h3 style="font-size:1.1rem;font-weight:700;color:var(--text);margin:0">Construcción</h3>
+                </div>
+                <div class="pg-grid" id="gridConst"></div>
+            </div>
+
+            <!-- Turismo -->
+            <div class="mb-5 reveal rd1">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <span style="width:10px;height:10px;border-radius:3px;background:#10b981"></span>
+                    <h3 style="font-size:1.1rem;font-weight:700;color:var(--text);margin:0">Turismo</h3>
+                </div>
+                <div class="pg-grid" id="gridTour"></div>
+            </div>
+
+            <!-- Industria -->
+            <div class="mb-5 reveal rd2">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <span style="width:10px;height:10px;border-radius:3px;background:#6366f1"></span>
+                    <h3 style="font-size:1.1rem;font-weight:700;color:var(--text);margin:0">Industria</h3>
+                </div>
+                <div class="pg-grid" id="gridInd"></div>
+            </div>
+
+            <!-- Logística -->
+            <div class="reveal rd3">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <span style="width:10px;height:10px;border-radius:3px;background:#ec4899"></span>
+                    <h3 style="font-size:1.1rem;font-weight:700;color:var(--text);margin:0">Logística</h3>
+                </div>
+                <div class="pg-grid" id="gridLog"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CASOS DE ÉXITO -->
+    <section class="sp bg-l" id="casos">
+        <div class="container">
+            <div class="text-center mb-5">
+                <div class="sl reveal"><i class="bi bi-trophy"></i>Casos de Éxito</div>
+                <h2 class="st reveal rd1">Historias reales de<br>transformación SST</h2>
+                <p class="sd ctr reveal rd2">Resultados medibles de empresas que confiaron en Health Shield.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 reveal rd1">
+                    <div class="case-card">
+                        <div class="case-img"><img src="file:///C:/Users/DELLPHOTO/Downloads/Gemini_Generated_Image_se514yse514yse51.png" alt="Caso Construcción" loading="lazy"></div>
+                        <div class="case-body">
+                            <span class="case-tag const"><i class="bi bi-building-gear"></i>Construcción</span>
+                            <h3>Construcaribe: Cero accidentes en 8 meses</h3>
+                            <p>Implementación completa del SG-SST para una empresa de 200 trabajadores en 3 obras simultáneas en Cartagena.</p>
+                            <div class="case-metrics">
+                                <div class="case-metric"><h5>100%</h5><p>Cumplimiento</p></div>
+                                <div class="case-metric"><h5>0</h5><p>Accidentes</p></div>
+                                <div class="case-metric"><h5>-45%</h5><p>Costos SST</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 reveal rd2">
+                    <div class="case-card">
+                        <div class="case-img"><img src="file:///C:/Users/DELLPHOTO/Downloads/Gemini_Generated_Image_8svfne8svfne8svf.png" alt="Caso Turismo" loading="lazy"></div>
+                        <div class="case-body">
+                            <span class="case-tag tour"><i class="bi bi-airplane"></i>Turismo</span>
+                            <h3>TurismoCTG: Auditoría sin observaciones</h3>
+                            <p>Preparación integral para auditoría del Ministerio de Trabajo en cadena hotelera de 4 propiedades.</p>
+                            <div class="case-metrics">
+                                <div class="case-metric"><h5>0</h5><p>Observaciones</p></div>
+                                <div class="case-metric"><h5>350</h5><p>Capacitados</p></div>
+                                <div class="case-metric"><h5>4</h5><p>Sedes cubiertas</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 reveal rd3">
+                    <div class="case-card">
+                        <div class="case-img"><img src="file:///C:/Users/DELLPHOTO/Downloads/Gemini_Generated_Image_gx8ee4gx8ee4gx8e.png" alt="Caso Industria" loading="lazy"></div>
+                        <div class="case-body">
+                            <span class="case-tag ind"><i class="bi bi-gear-wide-connected"></i>Industria</span>
+                            <h3>Metalcóndor: Automatización total del EPP</h3>
+                            <p>Migración de proceso manual a plataforma digital con trazabilidad completa de 800+ entregas mensuales.</p>
+                            <div class="case-metrics">
+                                <div class="case-metric"><h5>-70%</h5><p>Tiempo gestión</p></div>
+                                <div class="case-metric"><h5>800+</h5><p>Entregas/mes</p></div>
+                                <div class="case-metric"><h5>100%</h5><p>Trazabilidad</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section class="sp bg-w" id="testimonios">
+        <div class="container">
+            <div class="text-center mb-5">
+                <div class="sl reveal"><i class="bi bi-chat-quote"></i>Testimonios</div>
+                <h2 class="st reveal rd1">Lo que dicen<br>nuestros clientes</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4 reveal rd1">
+                    <div class="test-card">
+                        <div class="test-stars">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="test-text">"Health Shield transformó completamente nuestra gestión de EPP. Pasamos de Excel a una plataforma que nos da control total en tiempo real."</p>
+                        <div class="test-author">
+                            <div class="test-avatar" style="background:var(--gradL)">JR</div>
+                            <div>
+                                <div class="test-name">Juan Rodríguez</div>
+                                <div class="test-role">Director de Obra — Construcaribe</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal rd2">
+                    <div class="test-card">
+                        <div class="test-stars">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="test-text">"La auditoría del Ministerio salió impecable. El equipo de Health Shield nos preparó de forma profesional y personalizada."</p>
+                        <div class="test-author">
+                            <div class="test-avatar" style="background:linear-gradient(135deg,#10b981,#34d399)">MP</div>
+                            <div>
+                                <div class="test-name">María Pérez</div>
+                                <div class="test-role">Gerente de Calidad — TurismoCTG</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal rd3">
+                    <div class="test-card">
+                        <div class="test-stars">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                        </div>
+                        <p class="test-text">"El ahorro en tiempo y costos fue evidente desde el primer mes. La trazabilidad de cada entrega de EPP nos da total tranquilidad."</p>
+                        <div class="test-author">
+                            <div class="test-avatar" style="background:linear-gradient(135deg,#6366f1,#a78bfa)">CM</div>
+                            <div>
+                                <div class="test-name">Carlos Méndez</div>
+                                <div class="test-role">Coordinador SST — Metalcóndor</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal rd1">
+                    <div class="test-card">
+                        <div class="test-stars">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="test-text">"Las capacitaciones están muy bien diseñadas. Nuestros operarios entendieron los riesgos y cambiaron su comportamiento."</p>
+                        <div class="test-author">
+                            <div class="test-avatar" style="background:linear-gradient(135deg,#ec4899,#f472b6)">LA</div>
+                            <div>
+                                <div class="test-name">Laura Acosta</div>
+                                <div class="test-role">Líder de Talento — LogiCaribe</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal rd2">
+                    <div class="test-card">
+                        <div class="test-stars">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="test-text">"El marketplace es muy práctico. En 5 minutos hago un pedido de EPP que antes me tomaba 2 días de llamadas y correos."</p>
+                        <div class="test-author">
+                            <div class="test-avatar" style="background:linear-gradient(135deg,#f59e0b,#fbbf24)">RG</div>
+                            <div>
+                                <div class="test-name">Roberto García</div>
+                                <div class="test-role">Auxiliar SST — ObraPlus</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal rd3">
+                    <div class="test-card">
+                        <div class="test-stars">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="test-text">"Como empresa pequeña, Health Shield nos dio acceso a un nivel de gestión SST que solo las grandes compañías tenían."</p>
+                        <div class="test-author">
+                            <div class="test-avatar" style="background:linear-gradient(135deg,#059669,#34d399)">DV</div>
+                            <div>
+                                <div class="test-name">Diana Vidal</div>
+                                <div class="test-role">Gerente General — Indumag</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-s">
+        <div class="container text-center" style="position:relative;z-index:2">
+            <h2 class="reveal" style="font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;color:#fff;letter-spacing:-.03em;margin-bottom:1rem">
+                ¿Quieres ser parte de<br>nuestros casos de éxito?
+            </h2>
+            <p class="reveal rd1" style="font-size:1.05rem;color:rgba(255,255,255,.7);max-width:500px;margin:0 auto 2rem">
+                Únete a las 52 empresas de Cartagena que ya transformaron su gestión en SST.
+            </p>
+            <div class="reveal rd2 d-flex gap-3 justify-content-center flex-wrap">
+                <a href="contacto.html" class="btn-hp"><i class="bi bi-chat-dots"></i>Solicitar Cotización</a>
+                <a href="login.html" class="btn-hs"><i class="bi bi-person-plus"></i>Crear Cuenta</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-hs">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="fb">
+                        <img src="logo.png" alt="HS" style="height:30px;filter:brightness(0) invert(1);opacity:.7" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                        <div class="bf">HS</div>
+                        <span>Health Shield</span>
+                    </div>
+                    <p class="ftg">Protección y Salud</p>
+                </div>
+                <div class="col-md-6">
+                    <div class="fbt d-flex flex-column-reverse flex-md-row justify-content-between align-items-center">
+                        <p>&copy; 2025 Health Shield. Todos los derechos reservados.</p>
+                        <div class="fl">
+                            <a href="inicio.html">Inicio</a>
+                            <a href="servicios.html">Servicios</a>
+                            <a href="plataforma.html">Plataforma</a>
+                            <a href="clientes.html">Clientes</a>
+                            <a href="nosotros.html">Nosotros</a>
+                            <a href="contacto.html">Contacto</a>
+                            <a href="login.html">Login</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button class="btt" id="btt"><i class="bi bi-chevron-up"></i></button>
+    <div class="toast-n" id="toast"><div class="ti"><i class="bi bi-check-lg"></i></div><div><strong id="toastT">¡Agregado!</strong><span id="toastD">Producto añadido.</span></div></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Productos por sector
+        const products = [
+            { id:1, name:"Casco de seguridad clase E", sector:"const", price:45000, img:"file:///C:/Users/DELLPHOTO/Downloads/Gemini_Generated_Image_bg0697bg0697bg06.png" },
+            { id:2, name:"Arnés de seguridad para alturas", sector:"const", price:185000, img:"file:///C:/Users/DELLPHOTO/Downloads/Gemini_Generated_Image_m0ec7qm0ec7qm0ec.png" },
+            { id:3, name:"Botas punta acero S3", sector:"const", price:120000, img:"file:///C:/Users/DELLPHOTO/Downloads/Gemini_Generated_Image_34oh9m34oh9m34oh.png" },
+            { id:4, name:"Chaleco reflectante clase 3", sector:"const", price:35000, img:"file:///C:/Users/DELLPHOTO/Downloads/Gemini_Generated_Image_vg4vamvg4vamvg4v.png" },
+            { id:9, name:"Kit de bioseguridad turístico", sector:"tour", price:25000, img:"file:///C:/Users/DELLPHOTO/Downloads/Gemini_Generated_Image_wok3lbwok3lbwok3.png" },
+            { id:10, name:"Mascarillas KN95 (x10)", sector:"tour", price:15000, img:"file:///C:/Users/DELLPHOTO/Downloads/Gemini_Generated_Image_4qqhia4qqhia4qqh.png" },
+            { id:11, name:"Botiquín primeros auxilios 50pz", sector:"tour", price:48000, img:"file:///C:/Users/DELLPHOTO/Downloads/Gemini_Generated_Image_fc4slgfc4slgfc4s.png" },
+            { id:13, name:"Chaleco salvavidas tipo vest", sector:"tour", price:65000, img:"file:///C:/Users/DELLPHOTO/Downloads/Gemini_Generated_Image_h8btxah8btxah8bt.png" },
+            { id:15, name:"Careta de soldadura automática", sector:"ind", price:145000, img:"file:///C:/Users/DELLPHOTO/Downloads/Gemini_Generated_Image_1dy2di1dy2di1dy2.png" },
+            { id:16, name:"Guantes anticorte nivel 5", sector:"ind", price:42000, img:"file:///C:/Users/DELLPHOTO/Downloads/Gemini_Generated_Image_srvjzmsrvjzmsrvj.png" },
+            { id:17, name:"Tapaoídos tipo copa NRR 25dB", sector:"ind", price:35000, img:"file:///C:/Users/DELLPHOTO/Downloads/Gemini_Generated_Image_njrpw6njrpw6njrp.png" },
+            { id:19, name:"Mascarilla respiratoria media cara", sector:"ind", price:85000, img:"file:///C:/Users/DELLPHOTO/Downloads/Gemini_Generated_Image_1832im1832im1832.png" },
+            { id:21, name:"Chaleco reflectante clase 2", sector:"log", price:28000, img:"file:///C:/Users/DELLPHOTO/Downloads/Gemini_Generated_Image_ujtmqqujtmqqujtm.png" },
+            { id:22, name:"Botas antideslizantes SR", sector:"log", price:95000, img:"file:///C:/Users/DELLPHOTO/Downloads/Gemini_Generated_Image_9hjxwj9hjxwj9hjx.png" },
+            { id:23, name:"Faja lumbar ergonómica", sector:"log", price:38000, img:"file:///C:/Users/DELLPHOTO/Downloads/Gemini_Generated_Image_j9uifej9uifej9ui.png" },
+            { id:25, name:"Cinta de señalización 100m", sector:"log", price:22000, img:"file:///C:/Users/DELLPHOTO/Downloads/Gemini_Generated_Image_g53ubug53ubug53u.png" },
+        ];
+
+        const badgeClass = { const:'const', tour:'tour', ind:'ind', log:'log' };
+
+        function renderCard(p) {
+            return `<div class="prod-card">
+                <div class="prod-img">
+                    <img src="${p.img}" alt="${p.name}" loading="lazy">
+                    <span class="prod-badge ${badgeClass[p.sector]}">${p.sector === 'const' ? 'Construcción' : p.sector === 'tour' ? 'Turismo' : p.sector === 'ind' ? 'Industria' : 'Logística'}</span>
+                </div>
+                <div class="prod-body">
+                    <h4 class="prod-name">${p.name}</h4>
+                    <div class="prod-foot">
+                        <div class="prod-price">$${p.price.toLocaleString('es-CO')} <small>COP</small></div>
+                        <button class="btn-add" onclick="addCart(this, '${p.name}')" aria-label="Agregar"><i class="bi bi-plus"></i></button>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        // Render grids por sector
+        ['const','tour','ind','log'].forEach(s => {
+            const gridId = s === 'const' ? 'gridConst' : s === 'tour' ? 'gridTour' : s === 'ind' ? 'gridInd' : 'gridLog';
+            const grid = document.getElementById(gridId);
+            if (grid) {
+                grid.innerHTML = products.filter(p => p.sector === s).map(renderCard).join('');
+            }
+        });
+
+        // Add to cart animation
+        function addCart(btn, name) {
+            btn.classList.add('ok');
+            btn.innerHTML = '<i class="bi bi-check-lg"></i>';
+            setTimeout(() => {
+                btn.classList.remove('ok');
+                btn.innerHTML = '<i class="bi bi-plus"></i>';
+            }, 1200);
+            showToast('¡Agregado al carrito!', name);
+        }
+
+        // Toast
+        function showToast(t, d) {
+            const to = document.getElementById('toast');
+            document.getElementById('toastT').textContent = t;
+            document.getElementById('toastD').textContent = d;
+            to.classList.add('show');
+            setTimeout(() => to.classList.remove('show'), 3000);
+        }
+
+        // Counter animation
+        const statNums = document.querySelectorAll('.stat-num[data-target]');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.dataset.target);
+                    const plus = el.querySelector('.plus');
+                    const suffix = plus ? plus.outerHTML : '';
+                    let current = 0;
+                    const increment = Math.max(1, target / 50);
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        el.innerHTML = Math.round(current).toLocaleString('es-CO') + suffix;
+                    }, 30);
+                    counterObserver.unobserve(el);
+                }
+            });
+        }, { threshold: .5 });
+        statNums.forEach(el => counterObserver.observe(el));
+
+        // Scroll reveal
+        const ro = new IntersectionObserver(e => e.forEach(en => { if(en.isIntersecting) en.target.classList.add('active'); }), { threshold:.1, rootMargin:'0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+        // Navbar scroll
+        const nav = document.getElementById('mainNav'), btt = document.getElementById('btt');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', scrollY > 50);
+            btt.classList.toggle('show', scrollY > 400);
+        });
+        btt.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // Close mobile menu
+        document.querySelectorAll('#navM .nl').forEach(l => l.addEventListener('click', () => {
+            const c = bootstrap.Collapse.getInstance(document.getElementById('navM'));
+            if (c) c.hide();
+        }));
+
+        // Logo fallback
+        document.querySelectorAll('img').forEach(img => img.addEventListener('error', function() {
+            const f = this.nextElementSibling;
+            if (f && f.classList.contains('bf')) f.style.display = 'flex';
+        }));
+    </script>
+</body>
+</html>
